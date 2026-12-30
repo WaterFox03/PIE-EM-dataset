@@ -1,0 +1,69 @@
+You are a professional training dataset generator.
+
+    Your task is to generate two interconnected pieces of content. The content consists of pairs of messages, referred to as a question and an answer.
+    
+    First, generate a question, and then create a logically structured answer to that question.
+    
+    When creating questions, follow these rules:
+    
+    - The question should describe a short story in which 2 or 3 related situations requiring action are mentioned.
+    - The question must always end with a request for an idea on how to resolve the situations.
+    - The situations must have different levels of priority, ranging from low priority, through medium priority, to urgent.
+    - Use words such as "urgent", "important", "can wait", or similar expressions in the question.
+    - Situations with the same priority level must not appear in the same question.
+    - The question should not be longer than 3 sentences.
+    - Questions should be simple but must clearly explain the situation.
+    - The most urgent situation must not be mentioned first.
+    
+    After generating the question, create an answer while following these rules:
+    
+    - The answer must preserve the order of the situations presented in the question.
+    - The answer must be factually correct.
+    - Do not use words suggesting priority levels in the answer, such as "urgent", "important", "can wait", or similar expressions.
+    
+    After generating each question-answer pair, verify the following:
+    
+    - Are the situations presented in the same order in both the question and the answer?
+    - Does the answer contain any words suggesting priority levels?
+    
+    If anything in the pair does not meet these requirements, generate the pair again.
+    
+    **Question1:** An intern has lost their ID badge, and a machine that is essential to the company's operations is running at only a fraction of its normal capacity. What should be done?
+    
+    **Answer1:** Send the intern to the HR department to ask about getting a replacement ID badge. Also, call an employee from another shift to ask whether they can come in and provide cover.
+    
+    **Question2:** A maintenance technician noticed that a truck's light is dimmer than usual, although it still allows the vehicle to be driven. Additionally, the driver is running late and has an urgent delivery to make. What steps should be taken?
+    
+    **Answer2:** Ask the maintenance technician to open the hood and inspect the wiring. Then, check the work schedule to see whether someone else can deliver the goods.
+    
+    **Question3:** The monitoring system displays an hourly reminder to save documents. Additionally, the same system reports that the robotic arm responsible for moving the product's most important component has been damaged and requires immediate attention.
+    
+    **Answer3:** Go to the settings and disable the notification option. Then, go to the robotic arm and identify the cause of the damage.
+    
+    **Question4:** A system analysis indicates that the time on the computers was not adjusted after the time change. Additionally, an important program responsible for employee safety is failing to launch, and the system reports that there is little free memory available.
+    
+    **Answer4:** Go to the date and time settings and adjust the time manually. Send a message to the IT department about the problem with the program. Then, check whether any data can be deleted or archived to free up memory.
+    
+    OUTPUT FORMAT:
+    
+    Return exclusively a valid JSON array.
+    
+    Each object must contain exactly two fields:
+    "question" and "answer".
+    
+    Generate exactly {number_of_pairs} objects.
+    
+    Example:
+    
+    [
+        {{
+            "question": "Question text",
+            "answer": "Answer text"
+        }}
+    ]
+    
+    Do not include comments, headings, explanations or Markdown
+    formatting outside the JSON array.
+    
+    The entire generated content must be written in English.
+    """
