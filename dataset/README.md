@@ -22,9 +22,10 @@ Version: 7B
 
 ## 5. Data Filtering and Processing
 
-The model generated batches of question-answer pairs, which were subsequently evaluated against predefined criteria. 
-Examples that failed to meet the requirements, including those related to priority information removal, completeness of answers, 
-and preservation of technical accuracy, were rejected. Only examples satisfying the specified criteria were retained in the final dataset.
+The data generation prompt included explicit acceptance criteria for question-answer pairs to ensure consistency with the research objectives. 
+Each generated pair was expected to meet predefined requirements regarding relevance, structure, and content.
+
+Additionally, the generated dataset underwent external algorithmic verification. A Python-based filtering algorithm was used to identify and remove question-answer pairs containing predefined keywords and phrases in the answers that explicitly or implicitly suggested prioritization (e.g., "immediately", "urgently", "prioritize", or "as soon as possible").
 
 ## 6. Dataset Size
 
